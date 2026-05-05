@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Dulce Vitrina — Repostería Artesanal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDF6EE;
+    --blush: #F5DDD5;
+    --rose: #E8B4A0;
+    --dusty-rose: #C98B77;
+    --mocha: #8B5E52;
+    --dark: #3D2B26;
+    --mint: #D4EAE2;
+    --sage: #8AB5A3;
+    --gold: #D4A96A;
+    --text-muted: #9E7D74;
+    --white: #FFFFFF;
+    --shadow: 0 4px 24px rgba(61,43,38,0.08);
+    --shadow-hover: 0 12px 40px rgba(61,43,38,0.16);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--blush);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 2rem;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--blush);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--mocha);
+    font-style: italic;
+  }
+
+  nav {
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--mocha); }
+
+  .whatsapp-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .whatsapp-pill:hover { background: #1ebe5b; transform: scale(1.04); }
+
+  .whatsapp-pill svg { width: 18px; height: 18px; fill: white; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--blush) 0%, var(--cream) 60%);
+    padding: 80px 2rem 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: var(--rose);
+    opacity: 0.15;
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 250px; height: 250px;
+    background: var(--mint);
+    opacity: 0.2;
+    border-radius: 50%;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--blush);
+    color: var(--mocha);
+    border: 1px solid var(--rose);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    color: var(--dark);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--mocha);
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── FILTROS ── */
+  .filters {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 1rem;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+
+  .filter-btn {
+    border: 1.5px solid var(--blush);
+    background: var(--white);
+    color: var(--text-muted);
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--rose);
+    color: var(--mocha);
+  }
+
+  .filter-btn.active {
+    background: var(--mocha);
+    border-color: var(--mocha);
+    color: var(--white);
+  }
+
+  /* ── GRID ── */
+  .catalog {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), box-shadow 0.3s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .card[data-hidden="true"] {
+    display: none;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-img-wrap {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: var(--blush);
+  }
+
+  .card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .card:hover .card-img-wrap img {
+    transform: scale(1.06);
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--white);
+    color: var(--mocha);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 50px;
+    box-shadow: 0 2px 8px rgba(61,43,38,0.12);
+  }
+
+  .card-badge.nuevo {
+    background: var(--gold);
+    color: var(--white);
+  }
+
+  .card-body {
+    padding: 1.25rem 1.4rem 1rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-category {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 6px;
+  }
+
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--dark);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    flex: 1;
+    margin-bottom: 1rem;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.4rem 1.25rem;
+    border-top: 1px solid var(--blush);
+    gap: 10px;
+  }
+
+  .card-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--mocha);
+    font-weight: 600;
+  }
+
+  .btn-order {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    font-family: 'Lato', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+
+  .btn-order:hover {
+    background: #1ebe5b;
+    transform: scale(1.05);
+  }
+
+  .btn-order svg {
+    width: 16px;
+    height: 16px;
+    fill: white;
+    flex-shrink: 0;
+  }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-muted);
+    display: none;
+  }
+
+  .empty-state.visible { display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+
+  footer strong { color: rgba(255,255,255,0.85); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    nav { display: none; }
+    .hero { padding: 50px 1.5rem 40px; }
+    .catalog { padding: 1rem 1rem 4rem; gap: 18px; }
+    .filters { padding: 1.5rem 1rem 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">🍰</div>
+      <span class="logo-text">La Dulce Vitrina</span>
+    </a>
+    <nav>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="https://wa.me/TUNUMERO" target="_blank">Contacto</a>
+    </nav>
+    <a class="whatsapp-pill" href="https://wa.me/TUNUMERO" target="_blank">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.532 5.855L.057 23.854a.5.5 0 0 0 .61.61l6.001-1.475A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.896 0-3.665-.523-5.178-1.432l-.371-.22-3.845.944.964-3.844-.228-.375A9.945 9.945 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Pedir ahora
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✨ Hecho con amor — pedidos a domicilio</div>
+  <h1>Dulces que<br><em>cuentan una historia</em></h1>
+  <p>Repostería artesanal elaborada con ingredientes naturales. Cada pieza, una obra única para tu momento especial.</p>
+</section>
+
+<!-- FILTROS -->
+<div class="filters" id="catalogo">
+  <span class="filter-label">Filtrar:</span>
+  <button class="filter-btn active" onclick="filterCards('todos', this)">Todos</button>
+  <button class="filter-btn" onclick="filterCards('torta', this)">Tortas</button>
+  <button class="filter-btn" onclick="filterCards('cupcake', this)">Cupcakes</button>
+  <button class="filter-btn" onclick="filterCards('galleta', this)">Galletas</button>
+  <button class="filter-btn" onclick="filterCards('postre', this)">Postres</button>
+</div>
+
+<!-- CATÁLOGO -->
+<div class="catalog" id="catalog-grid">
+
+  <!-- === PRODUCTOS === -->
+
+  <div class="card" data-cat="torta">
+    <div class="card-img-wrap">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80" alt="Torta de fresas">
+      <span class="card-badge nuevo">Nuevo</span>
+    </div>
+    <div class="card-body">
+      <div class="card-category">Tortas</div>
+      <div class="card-name">Torta de Fresas y Crema</div>
+      <div class="card-desc">Bizcocho esponjoso con capas de crema chantilly y fresas frescas. Decorada a mano con flores de azúcar.</div>
+    </div>
+    <div class="card-footer">
+      <span class="card-price">$35</span>
+      <a class="btn-order"
+         href="https://wa.me/TUNUMERO?text=Hola%2C%20estoy%20interesado%20en%20la%20*Torta%20de%20Fresas%20y%20Crema*%20%F0%9F%8D%93%20%E2%80%94%20%C2%BFtienes%20disponibilidad%3F"
+         target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.532 5.855L.057 23.854a.5.5 0 0 0 .61.61l6.001-1.475A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.896 0-3.665-.523-5.178-1.432l-.371-.22-3.845.944.964-3.844-.228-.375A9.945 9.945 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Pedir por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="card" data-cat="cupcake">
+    <div class="card-img-wrap">
+      <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=80" alt="Cupcakes de vainilla">
+      <span class="card-badge">Popular</span>
+    </div>
+    <div class="card-body">
+      <div class="card-category">Cupcakes</div>
+      <div class="card-name">Cupcakes de Vainilla Bourbon</div>
+      <div class="card-desc">Esponjosos cupcakes con frosting de vainilla bourbon, coronados con sprinkles artesanales. Caja de 6 unidades.</div>
+    </div>
+    <div class="card-footer">
+      <span class="card-price">$18</span>
+      <a class="btn-order"
+         href="https://wa.me/TUNUMERO?text=Hola%2C%20me%20interesan%20los%20*Cupcakes%20de%20Vainilla%20Bourbon*%20%F0%9F%A7%81%20%E2%80%94%20%C2%BFlos%20tienes%20disponibles%3F"
+         target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.532 5.855L.057 23.854a.5.5 0 0 0 .61.61l6.001-1.475A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.896 0-3.665-.523-5.178-1.432l-.371-.22-3.845.944.964-3.844-.228-.375A9.945 9.945 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Pedir por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="card" data-cat="torta">
+    <div class="card-img-wrap">
+      <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5806?w=600&q=80" alt="Torta de chocolate">
+    </div>
+    <div class="card-body">
+      <div class="card-category">Tortas</div>
+      <div class="card-name">Torta Negra de Chocolate</div>
+      <div class="card-desc">Chocolate belga 70% en tres capas, ganache oscuro y avellanas tostadas. Para los amantes del chocolate puro.</div>
+    </div>
+    <div class="card-footer">
+      <span class="card-price">$40</span>
+      <a class="btn-order"
+         href="https://wa.me/TUNUMERO?text=Hola%2C%20quiero%20preguntar%20por%20la%20*Torta%20Negra%20de%20Chocolate*%20%F0%9F%8D%AB%20%E2%80%94%20%C2%BFest%C3%A1%20disponible%3F"
+         target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.532 5.855L.057 23.854a.5.5 0 0 0 .61.61l6.001-1.475A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.896 0-3.665-.523-5.178-1.432l-.371-.22-3.845.944.964-3.844-.228-.375A9.945 9.945 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Pedir por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="card" data-cat="galleta">
+    <div class="card-img-wrap">
+      <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80" alt="Galletas decoradas">
+      <span class="card-badge nuevo">Nuevo</span>
+    </div>
+    <div class="card-body">
+      <div class="card-category">Galletas</div>
+      <div class="card-name">Galletas de Mantequilla Decoradas</div>
+      <div class="card-desc">Galletas shortbread decoradas a mano con royal icing. Diseños personalizados para bodas, cumpleaños o regalos.</div>
+    </div>
+    <div class="card-footer">
+      <span class="card-price">$12 / docena</span>
+      <a class="btn-order"
+         href="https://wa.me/TUNUMERO?text=Hola%2C%20me%20interesan%20las%20*Galletas%20de%20Mantequilla%20Decoradas*%20%F0%9F%8D%AA%20%E2%80%94%20quiero%20m%C3%A1s%20informaci%C3%B3n"
+         target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.532 5.855L.057 23.854a.5.5 0 0 0 .61.61l6.001-1.475A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.896 0-3.665-.523-5.178-1.432l-.371-.22-3.845.944.964-3.844-.228-.375A9.945 9.945 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Pedir por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="card" data-cat="postre">
+    <div class="card-img-wrap">
+      <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80" alt="Macarons">
+      <span class="card-badge">Favorito</span>
+    </div>
+    <div class="card-body">
+      <div class="card-category">Postres</div>
+      <div class="card-name">Macarons Artesanales</div>
+      <div class="card-desc">Macarons franceses con sabores de temporada: frambuesa, pistacho, lavanda y caramelo salado. Caja de 12.</div>
+    </div>
+    <div class="card-footer">
+      <span class="card-price">$22</span>
+      <a class="btn-order"
+         href="https://wa.me/TUNUMERO?text=Hola%2C%20quiero%20pedir%20los%20*Macarons%20Artesanales*%20%F0%9F%8E%80%20%E2%80%94%20%C2%BFqu%C3%A9%20sabores%20tienen%20hoy%3F"
+         target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.532 5.855L.057 23.854a.5.5 0 0 0 .61.61l6.001-1.475A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.896 0-3.665-.523-5.178-1.432l-.371-.22-3.845.944.964-3.844-.228-.375A9.945 9.945 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Pedir por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="card" data-cat="cupcake">
+    <div class="card-img-wrap">
+      <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?w=600&q=80" alt="Cupcakes de chocolate">
+    </div>
+    <div class="card-body">
+      <div class="card-category">Cupcakes</div>
+      <div class="card-name">Cupcakes Triple Chocolate</div>
+      <div class="card-desc">Masa de cacao, relleno de ganache y frosting de chocolate negro. Decorados con chips y polvo de oro. Caja de 6.</div>
+    </div>
+    <div class="card-footer">
+      <span class="card-price">$20</span>
+      <a class="btn-order"
+         href="https://wa.me/TUNUMERO?text=Hola%2C%20me%20interesan%20los%20*Cupcakes%20Triple%20Chocolate*%20%F0%9F%8D%AB%20%E2%80%94%20%C2%BFest%C3%A1n%20disponibles%3F"
+         target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.532 5.855L.057 23.854a.5.5 0 0 0 .61.61l6.001-1.475A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.896 0-3.665-.523-5.178-1.432l-.371-.22-3.845.944.964-3.844-.228-.375A9.945 9.945 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Pedir por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="card" data-cat="postre">
+    <div class="card-img-wrap">
+      <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80" alt="Cheesecake">
+      <span class="card-badge">Popular</span>
+    </div>
+    <div class="card-body">
+      <div class="card-category">Postres</div>
+      <div class="card-name">Cheesecake de Frutos Rojos</div>
+      <div class="card-desc">Cheesecake cremoso sobre base de galleta, cubierto con coulis de frutos rojos frescos y menta.</div>
+    </div>
+    <div class="card-footer">
+      <span class="card-price">$28</span>
+      <a class="btn-order"
+         href="https://wa.me/TUNUMERO?text=Hola%2C%20quiero%20el%20*Cheesecake%20de%20Frutos%20Rojos*%20%F0%9F%AB%90%20%E2%80%94%20%C2%BFtienes%20disponibilidad%3F"
+         target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.532 5.855L.057 23.854a.5.5 0 0 0 .61.61l6.001-1.475A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.896 0-3.665-.523-5.178-1.432l-.371-.22-3.845.944.964-3.844-.228-.375A9.945 9.945 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Pedir por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="card" data-cat="galleta">
+    <div class="card-img-wrap">
+      <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80" alt="Cookies con chips">
+    </div>
+    <div class="card-body">
+      <div class="card-category">Galletas</div>
+      <div class="card-name">Cookies con Chips de Chocolate</div>
+      <div class="card-desc">Cookies de mantequilla marrón con chispas de chocolate oscuro y sal en escamas. Crujientes por fuera, suaves por dentro.</div>
+    </div>
+    <div class="card-footer">
+      <span class="card-price">$10 / 8 und</span>
+      <a class="btn-order"
+         href="https://wa.me/TUNUMERO?text=Hola%2C%20quiero%20las%20*Cookies%20con%20Chips%20de%20Chocolate*%20%F0%9F%8D%AA%20%E2%80%94%20%C2%BFlas%20tienes%3F"
+         target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.532 5.855L.057 23.854a.5.5 0 0 0 .61.61l6.001-1.475A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.896 0-3.665-.523-5.178-1.432l-.371-.22-3.845.944.964-3.844-.228-.375A9.945 9.945 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Pedir por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="empty-state" id="empty-state">
+    <p style="font-size:2rem;margin-bottom:1rem;">🍰</p>
+    <p style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--mocha);">No hay productos en esta categoría</p>
+    <p style="font-size:0.9rem;margin-top:0.5rem;">Contáctanos, quizás podemos prepararlo especialmente para ti.</p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>La Dulce Vitrina</strong> — Repostería artesanal hecha con amor 🍰</p>
+  <p style="margin-top:6px;font-size:0.78rem;">Para pedidos y consultas escríbenos por WhatsApp · Imágenes referenciales</p>
+</footer>
+
+<script>
+  function filterCards(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cards = document.querySelectorAll('.card');
+    let visible = 0;
+    cards.forEach(card => {
+      const match = cat === 'todos' || card.dataset.cat === cat;
+      card.dataset.hidden = match ? 'false' : 'true';
+      if (match) visible++;
+    });
+    const empty = document.getElementById('empty-state');
+    empty.classList.toggle('visible', visible === 0);
+  }
+</script>
+
+</body>
+</html>
